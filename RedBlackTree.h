@@ -59,6 +59,11 @@ public:
         return ToPostfixString(root);
     }
 
+    // Destructor for releasing all memory allocated for the tree (HW6 part 2)
+    ~RedBlackTree();
+
+    // Removes a node with the given value from the tree (HW6 part 2)
+    void Remove(int data);
 private:
     unsigned long long int numItems = 0;
     RBTNode* root = nullptr;
@@ -78,6 +83,15 @@ private:
     std::string ToInfixString(RBTNode* node) const;
     std::string ToPrefixString(RBTNode* node) const;
     std::string ToPostfixString(RBTNode* node) const;
+
+    // Recursively deletes all nodes in a subtree (HW6 part 2)
+    void DeleteSubtree(RBTNode* node);
+
+    // Replaces one subtree with another subtree.
+    void Transplant(RBTNode* oldNode, RBTNode* newNode);
+
+    // Fixes the tree if removing a black node caused a balance problem. (hw6 part 2).
+    void FixRemove(RBTNode* node, RBTNode* parent, bool nodeIsLeft);
 };
 
 #endif
